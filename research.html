@@ -1,123 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Academic website of Ankush Mandal, computational astrophysicist.">
-  <title>
-    Research | Ankush Mandal
-  </title>
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research on gravitational instability, fragmenting protoplanetary disks, magnetic fields, dust and AGN feedback.">
+  <title>Research | Ankush Mandal</title>
+  <link rel="canonical" href="https://ankush-mandal.github.io/research.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="index.html"><span class="brand-mark">AM</span><span>Ankush Mandal</span></a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="research.html" class="">Research</a>
-      <a href="methods.html" class="">Methods & Software</a>
-      <a href="publications.html" class="">Publications</a>
-      <a href="cv.html" class="">CV</a>
-      <a href="teaching.html" class="">Teaching</a>
-      <a href="about.html" class="">About</a>
-      <a href="contact.html" class="">Contact</a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">AM</span>
+      <span>Ankush Mandal</span>
+    </a>
+    <nav id="main-navigation" class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="methods.html">Methods &amp; Software</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">◐</button>
-      <button class="menu-btn" data-menu-toggle aria-label="Open navigation">☰</button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false">◐</button>
+      <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation"
+              aria-expanded="false" aria-controls="main-navigation">☰</button>
     </div>
   </div>
-</header><main>
+</header>
+<main id="main-content" tabindex="-1">
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Research</span>
-      <h1>Research topics</h1>
-        <p>
-          Each topic can combine a short scientific overview, a simulation movie, selected results, and links to the relevant publications. The movies below are simple HTML5 video elements and work directly on GitHub Pages.
-        </p>
+    <h1>Research</h1>
+    <p>I use large-scale simulations to study self-gravitating flows, from fragmenting protoplanetary disks to galaxies affected by relativistic jets.</p>
   </div>
 </section>
 
-<section class="section"><div class="container">
+<section class="section research-section" aria-label="Research topics">
+  <div class="container">
 
-<div class="research-topic">
-  <div>
-    <span class="eyebrow">Current</span>
-    <h2>Gravitational instability & fragmentation</h2>
-    <p>I use global three-dimensional simulations to study the nonlinear evolution of massive protoplanetary disks, including spiral structure, thermal self-regulation, fragmentation, and the survival of gravitationally bound structures.</p>
-    <div class="tag-row"><span class="tag">Self-gravity</span><span class="tag">GI</span><span class="tag">Fragmentation</span><span class="tag">Planet formation</span></div>
-  </div>
-  <div class="media">
-    <video controls muted loop playsinline poster="assets/images/gi-poster.jpg">
-      <source src="assets/movies/gi-disk.mp4" type="video/mp4">
-    </video>
-    <div class="media-note">Movie file: <strong>assets/movies/gi-disk.mp4</strong></div>
-  </div>
-</div>
+    <nav class="actions research-nav" aria-label="Research groups">
+      <a class="btn secondary" href="#disk-research">Disks and planet formation</a>
+      <a class="btn secondary" href="#agn-research">AGN feedback and cloud survival</a>
+      <a class="btn secondary" href="#numerical-methods">Numerical methods</a>
+    </nav>
 
-<div class="research-topic">
-  <div>
-    <span class="eyebrow">Thermodynamics</span>
-    <h2>Shock heating in fragmenting disks</h2>
-    <p>I am investigating how shocks set the thermal balance of gravitationally unstable disks, how irreversible shock heating can be measured robustly, and how numerical shock treatment affects fragmentation thresholds.</p>
-    <div class="tag-row"><span class="tag">Shocks</span><span class="tag">Entropy</span><span class="tag">Cooling</span><span class="tag">Numerical dissipation</span></div>
-  </div>
-  <!-- FIGURE
-  <div class="media">
-    <img
-      class="research-figure"
-      src="assets/images/gi-disk.png"
-      alt="Gravitationally unstable disk"
-    >
-    <div class="media-note">Caption here.</div>
-  </div>
-  -->
-  <!--
-  <div class="media">
-    <video controls muted loop playsinline poster="assets/images/shock-poster.jpg">
-      <source src="assets/movies/shock-heating.mp4" type="video/mp4">
-    </video>
-    <div class="media-note">Movie file: <strong>assets/movies/shock-heating.mp4</strong></div>
-  </div>
-  -->
-</div>
+    <section class="research-group" id="disk-research" aria-labelledby="disk-research-title">
+      <h2 id="disk-research-title">Disks and planet formation</h2>
 
-<div class="research-topic">
-  <div>
-    <span class="eyebrow">Future direction</span>
-    <h2>Magnetic fields & dust</h2>
-    <p>My disk work is expanding toward the interaction of self-gravity with magnetic fields and dust dynamics, including magnetic amplification, angular-momentum transport, and dust concentration in GI structures.</p>
-    <div class="tag-row"><span class="tag">MHD</span><span class="tag">Dust</span><span class="tag">Transport</span></div>
-  </div>
-  <div class="media">
-    <video controls muted loop playsinline poster="assets/images/mhd-poster.jpg">
-      <source src="assets/movies/mhd-dust.mp4" type="video/mp4">
-    </video>
-    <div class="media-note">Movie file: <strong>assets/movies/mhd-dust.mp4</strong></div>
-  </div>
-</div>
+      <div class="research-projects">
+        <article class="research-topic media-square" id="disk-fragmentation">
+          <div>
+            <h3>Gravitational instability and fragmentation in protoplanetary disks</h3>
+            <p>I use global three-dimensional simulations to study the evolution of massive protoplanetary disks. I focus on spiral structure, thermal regulation, and what determines whether a gravitationally bound fragment survives.</p>
+            <a class="project-link" href="methods.html#poisson-solvers">Self-gravity solvers</a>
+          </div>
+          <figure class="media">
+            <video controls muted loop playsinline preload="none" width="1200" height="1040"
+                   poster="assets/images/gi-poster-web.webp"
+                   aria-label="Simulation of gravitational instability in a protoplanetary disk">
+              <source src="assets/movies/gi-disk-web.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-note">
+              A simulation of a self-gravitating protoplanetary disk.
+              <a class="project-link" href="assets/movies/gi-disk.mp4">Full-resolution movie</a>
+            </figcaption>
+          </figure>
+        </article>
 
-<div class="research-topic">
-  <div>
-    <span class="eyebrow">Earlier work</span>
-    <h2>AGN feedback & star formation</h2>
-    <p>My doctoral research studied how relativistic jets and AGN-driven outflows interact with multiphase gas, molecular clouds, turbulence, and star formation, combining galaxy-scale simulations with subgrid star-formation modelling.</p>
-    <div class="tag-row"><span class="tag">AGN jets</span><span class="tag">ISM</span><span class="tag">Star formation</span></div>
-  </div>
-  <div class="media">
-    <video controls muted loop playsinline poster="assets/images/agn-feedback-poster.jpg">
-      <source src="assets/movies/agn-feedback.mp4" type="video/mp4">
-    </video>
-    <div class="media-note">Movie file: <strong>assets/movies/agn-feedback.mp4</strong></div>
-  </div>
-</div>
+        <article class="research-topic" id="orbital-advection">
+          <div>
+            <h3>Can disk fragments become planets?</h3>
+            <p><strong>How orbital advection changes fragment survival</strong></p>
+            <p>To become a planet, a fragment born in a gravitationally unstable disk
+              must first survive. I restart global 3D simulations from the same state
+              after fragments have formed and follow them with and without orbital
+              advection. In these comparisons, more fragments remain gravitationally
+              bound with orbital advection. The result shows why the choice of
+              numerical scheme matters when estimating how many fragments could
+              survive long enough to grow into planets.</p>
+          </div>
+          <figure class="media">
+            <video controls muted loop playsinline preload="none" width="1200" height="1040"
+                   poster="assets/images/Sigma_beta1.0_FARGO_vs_noFARGO-poster.jpg"
+                   aria-label="Simulation of gravitational instability in a protoplanetary disk">
+              <source src="assets/movies/Sigma_beta1.0_FARGO_vs_noFARGO.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-note">
+              A simulation of a self-gravitating protoplanetary disk.
+              <a class="project-link" href="assets/movies/Sigma_beta1.0_FARGO_vs_noFARGO.mp4">Full-resolution movie</a>
+            </figcaption>
+          </figure>
+        </article>
 
-</div></section>
+        <article class="research-topic" id="magnetic-fields-and-dust">
+          <div>
+            <h3>How do magnetic fields shape disk fragmentation?</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+
+        <article class="research-topic" id="fragmentation-outflow">
+          <div>
+            <h3>Can protostellar outflows trigger early disk fragmentation?</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+
+        <article class="research-topic" id="zoom-in">
+          <div>
+            <h3>From molecular clouds to protoplanetary disks</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-group" id="agn-research" aria-labelledby="agn-research-title">
+      <h2 id="agn-research-title">AGN feedback and cloud survival</h2>
+
+      <div class="research-projects">
+        <article class="research-topic media-square" id="agn-feedback">
+          <div>
+            <h3>Can AGN jets both enhance and suppress star formation?</h3>
+            <p><strong>A more realistic star-formation model including turbulence blurres the dichotomy</strong></p>
+            <p>My doctoral research used galaxy-scale simulations and a subgrid star-formation model to study how relativistic jets and AGN-driven winds interact with multiphase gas. The simulations show how jet-driven compression can enhance star formation locally while turbulence suppresses it across the galaxy.</p>
+            <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Star-formation study</a>
+          </div>
+          <figure class="media">
+            <video controls muted loop playsinline preload="none" width="1200" height="1034"
+                   poster="assets/images/agn-feedback-poster-web.webp"
+                   aria-label="Simulation of a relativistic jet interacting with galactic gas">
+              <source src="assets/movies/agn-feedback-web.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-note">
+              A relativistic jet interacting with the gas in a galaxy.
+              <a class="project-link" href="assets/movies/agn-feedback.mp4">Full-resolution movie</a>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="research-topic" id="shock-cloud">
+          <div>
+            <h3>Cloud survival in AGN-driven winds</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="research-group" id="numerical-methods" aria-labelledby="numerical-methods-title">
+      <h2 id="numerical-methods-title">Numerical methods</h2>
+
+      <div class="research-projects">
+        <article class="research-topic" id="spectral-multigrid">
+          <div>
+            <h3>A spectral–multigrid Poisson solver for spherical and cylindrical grids</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+
+        <article class="research-topic" id="cartesian-poisson">
+          <div>
+            <h3>A Cartesian Poisson solver with Runge–Kutta–Legendre relaxation</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+</section>
 </main>
 <footer class="footer">
   <div class="container footer-row">
-    <div>© <span data-year></span> Ankush Mandal.</div>
+    <div>© <span data-year>2026</span> Ankush Mandal.</div>
 
     <div class="social-links">
 
@@ -145,16 +215,16 @@
             alt="Google Scholar">
       </a>
 
-      <a href="YOUR-GITHUB-URL"
+      <a href="https://github.com/ankush-mandal/ankush-mandal.github.io"
          target="_blank"
          rel="noopener noreferrer"
-         aria-label="GitHub"
-         title="GitHub">
+         aria-label="Website source on GitHub"
+         title="Website source on GitHub">
         <img src="assets/icons/github.png" alt="GitHub">
       </a>
 
     </div>
   </div>
 </footer>
-<script src="assets/script.js"></script>
-</body></html>
+</body>
+</html>
