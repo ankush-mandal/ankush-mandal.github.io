@@ -492,3 +492,41 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
 .research-topic h3 {
   font-size: clamp(1.35rem, 2.6vw, 2rem);
 }
+
+/* Give this project full-width rows within the page container. */
+.research-topic.video-comparison {
+  display: block;
+}
+
+.video-pair {
+  display: grid;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.video-pair > .media {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.video-pair video,
+.video-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-pair.video-pair-horizontal {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.video-pair.video-pair-vertical {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.video-pair.video-pair-horizontal {
+  grid-column: 1 / -1;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

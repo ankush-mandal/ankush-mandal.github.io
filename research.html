@@ -52,6 +52,8 @@
       <a class="btn secondary" href="#numerical-methods">Numerical methods</a>
     </nav>
 
+    <!---    +++++++++++++++++++++ Disk and planet formation ++++++++++++++++++++++++++++++      -->
+
     <section class="research-group" id="disk-research" aria-labelledby="disk-research-title">
       <h2 id="disk-research-title">Disks and planet formation</h2>
 
@@ -60,7 +62,6 @@
           <div>
             <h3>Gravitational instability and fragmentation in protoplanetary disks</h3>
             <p>I use global three-dimensional simulations to study the evolution of massive protoplanetary disks. I focus on spiral structure, thermal regulation, and what determines whether a gravitationally bound fragment survives.</p>
-            <a class="project-link" href="methods.html#poisson-solvers">Self-gravity solvers</a>
           </div>
           <figure class="media">
             <video controls muted loop playsinline preload="none" width="1200" height="1040"
@@ -74,6 +75,8 @@
             </figcaption>
           </figure>
         </article>
+
+        <!---    ====================== OA vs no OA =========================      -->
 
         <article class="research-topic" id="orbital-advection">
           <div>
@@ -100,34 +103,100 @@
           </figure>
         </article>
 
-        <article class="research-topic" id="magnetic-fields-and-dust">
+        <!---    ====================== HD vs MHD =========================      -->
+
+        <article class="research-topic" id="fragmentation-mhd">
           <div>
             <h3>How do magnetic fields shape disk fragmentation?</h3>
             <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
           </div>
+          <figure class="media">
+            <video controls muted loop playsinline preload="none" width="1200" height="1040"
+                   poster="assets/images/Sigma_HD_vs_MHD_beta2.0-poster.jpg"
+                   aria-label="Simulation of gravitational instability in a protoplanetary disk">
+              <source src="assets/movies/Sigma_HD_vs_MHD_beta2.0.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-note">
+              A simulation of a self-gravitating protoplanetary disk.
+              <a class="project-link" href="assets/movies/Sigma_HD_vs_MHD_beta2.0.mp4">Full-resolution movie</a>
+            </figcaption>
+          </figure>
         </article>
+
+        <!---    ====================== fragmentation from outflows =========================      -->
 
         <article class="research-topic" id="fragmentation-outflow">
           <div>
             <h3>Can protostellar outflows trigger early disk fragmentation?</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+            <p>Young stellar objects are known to drive outflows in the form of collimated jets and wide-angle winds which are generated in the inner regions
+            of accretion discs. Specifically the class 0 objects i.e., protostars which are still embedded in the dusty envelope are found to drive the strongest
+            outflows. Therefore, the evolution of the circumstellar disk, which will eventually turn into the protoplanetary discs, around these objects may
+            strongly be affected by these kinds of outflows.
+
+              These high-velocity streams of material carry immense kinetic energy, imparting momentum to the surrounding disk. Consequently, they play a dual role
+              in both shaping and sculpting the protoplanetary disk structure. The interaction between outflows and the disk regulates the accretion processes,
+              influencing the distribution of material and potentially determining the characteristics of emerging planetary systems.
+            </p>
+            <p>
+            Furthermore, the expanding cocoon formed by the jets and winds exerts pressure both above and below the disk, inducing compression within the disk.
+            This compression can yield distinctive substructures within the disk and, under specific conditions, might even trigger gravitational fragmentation
+            of the self-gravitating disk. Moreover, in the earlier phases of its evolution, when small dust grains are coupled with the gas, these zones of
+            heightened density can harbor a more substantial concentration of dust particles. Within these locales, dust grains could amalgamate through collisions,
+            potentially serving as pivotal hotspots for the genesis of planetesimals.
+            </p>
+          </div>
+
+          <div class="video-pair video-pair-vertical">
+            <figure class="media">
+              <img class="research-figure" src="assets/movies/nooutflow_proj_xy.gif"
+                  alt="Animated simulation slice from run C42" loading="lazy">
+              <figcaption class="media-note">Run C42</figcaption>
+            </figure>
+            <figure class="media">
+              <img class="research-figure" src="assets/movies/outflow_proj_xy.gif"
+                  alt="Animated simulation slice from run GC42" loading="lazy">
+              <figcaption class="media-note">Run GC42</figcaption>
+            </figure>
           </div>
         </article>
+
+        <!---    ====================== PPD formation from molecular cloud =========================      -->
 
         <article class="research-topic" id="zoom-in">
           <div>
             <h3>From molecular clouds to protoplanetary disks</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+            <p>Stars form from dense cores in molecular clouds, and planets are believed to form in circumstellar discs around these young stars.
+            However, the influence of disc properties and large-scale cloud environments—such as turbulence and radiation fields—on planet formation
+            remains poorly understood. Even slight rotation or turbulence in a protostellar core causes most of the mass to accrete onto a disc
+            rather than the central star. This process is highly chaotic during the early Class 0/I stages, and the final Class II disc structure
+            is likely shaped by these early dynamics and the parent cloud environment. Despite this, comprehensive numerical studies bridging cloud
+            to disc scales remain scarce. Large-scale simulations often neglect disc-scale physics, while small-scale studies typically assume
+            idealized initial conditions. This creates a critical gap in understanding how protoplanetary discs emerge and evolve.
+            </p>
+            <p>
+            To address this, I’ve initiated zoom-in, self-gravitating hydrodynamic simulations using the PLUTO code, enhanced with an in-house implemented
+            self-gravity module and star-particle algorithm. Starting from parsec-scale turbulent clouds, I zoom in one prestellar cores down to sub-AU scales.
+            These simulations reveal complex, nested, and misaligned disc structures with spiral substructures—features that likely influence disc evolution
+            and planet formation. The results also provide realistic initial conditions for detailed disc-scale studies.
+            </p>
           </div>
+          <figure class="media">
+            <img class="research-figure" src="assets/images/PPD-formation.png"
+                  alt="Animated simulation slice from run C42" loading="lazy">
+            <figcaption class="media-note">
+              A simulation of a self-gravitating protoplanetary disk.
+            </figcaption>
+          </figure>
         </article>
       </div>
     </section>
 
+    <!---    +++++++++++++++++++++ AGN-feedback ++++++++++++++++++++++++++++++      -->
+
     <section class="research-group" id="agn-research" aria-labelledby="agn-research-title">
       <h2 id="agn-research-title">AGN feedback and cloud survival</h2>
+
+      <!---    ====================== Relativistic jets on star formation =========================      -->
 
       <div class="research-projects">
         <article class="research-topic media-square" id="agn-feedback">
@@ -135,7 +204,6 @@
             <h3>Can AGN jets both enhance and suppress star formation?</h3>
             <p><strong>A more realistic star-formation model including turbulence blurres the dichotomy</strong></p>
             <p>My doctoral research used galaxy-scale simulations and a subgrid star-formation model to study how relativistic jets and AGN-driven winds interact with multiphase gas. The simulations show how jet-driven compression can enhance star formation locally while turbulence suppresses it across the galaxy.</p>
-            <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Star-formation study</a>
           </div>
           <figure class="media">
             <video controls muted loop playsinline preload="none" width="1200" height="1034"
@@ -150,19 +218,65 @@
           </figure>
         </article>
 
-        <article class="research-topic" id="shock-cloud">
-          <div>
-            <h3>Cloud survival in AGN-driven winds</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+        <!---    ====================== Shock cloud self-gravity =========================      -->
+
+        <article class="research-topic video-comparison" id="shock-cloud">
+          <h3>Cloud survival in AGN-driven winds</h3>
+          <!-- Add your project introduction here. -->
+
+          <div class="video-pair video-pair-horizontal">
+            <figure class="media">
+              <video controls muted loop playsinline preload="none"
+                    poster="assets/images/slice_C42-poster.jpg"
+                    aria-label="Simulation C42">
+                <source src="assets/movies/slice_C42.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-note">Run C42</figcaption>
+            </figure>
+
+            <figure class="media">
+              <video controls muted loop playsinline preload="none"
+                    poster="assets/images/slice_GC42-poster.jpg"
+                    aria-label="Simulation GC42">
+                <source src="assets/movies/slice_GC42.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-note">Run GC42</figcaption>
+            </figure>
+          </div>
+
+          <div class="comparison-text">
+            <p>Put your explanation of the first pair and introduction to the second pair here.</p>
+          </div>
+
+          <div class="video-pair video-pair-horizontal">
+            <figure class="media">
+              <video controls muted loop playsinline preload="none"
+                    poster="assets/images/slice_GC42-poster.jpg"
+                    aria-label="Second comparison, left run">
+                <source src="assets/movies/slice_GC42.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-note">Left run</figcaption>
+            </figure>
+
+            <figure class="media">
+              <video controls muted loop playsinline preload="none"
+                    poster="assets/images/slice_GC45-poster.jpg"
+                    aria-label="Second comparison, right run">
+                <source src="assets/movies/slice_GC45.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-note">Right run</figcaption>
+            </figure>
           </div>
         </article>
       </div>
     </section>
 
+    <!---    +++++++++++++++++++++ Numerical methods ++++++++++++++++++++++++++++++      -->
+
     <section class="research-group" id="numerical-methods" aria-labelledby="numerical-methods-title">
       <h2 id="numerical-methods-title">Numerical methods</h2>
 
+      <!---    ====================== Curvilinear self-grav module =========================      -->
       <div class="research-projects">
         <article class="research-topic" id="spectral-multigrid">
           <div>
@@ -172,7 +286,17 @@
           </div>
         </article>
 
+        <!---    ====================== Cartesian self-grav module with RKL =========================      -->
         <article class="research-topic" id="cartesian-poisson">
+          <div>
+            <h3>A Cartesian Poisson solver with Runge–Kutta–Legendre relaxation</h3>
+            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
+        </article>
+
+        <!---    ====================== Sink particle module =========================      -->
+        <article class="research-topic" id="sink-particle">
           <div>
             <h3>A Cartesian Poisson solver with Runge–Kutta–Legendre relaxation</h3>
             <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
