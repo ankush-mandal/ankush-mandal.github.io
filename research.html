@@ -535,7 +535,7 @@
               effort only where it is needed.</p>
             <h4>Fast enough for large simulations</h4>
             <p>The solver is second-order accurate on both uniform and logarithmic grids. To test its speed, I increased the number of cores from
-              1 to 4,096 while keeping the work per core fixed. The cost of gravity per cell does rise, by about a factor of 20,
+              1 to 4,096 while keeping the work per core fixed. The cost of gravity per cell does rise, by a factor of about 25 to 40,
               because larger problems need more iterations and communication. Even so, it stays below the cost of evolving the
               magnetized gas at every core count. Self-gravity is no longer the bottleneck.</p>
           </div>
