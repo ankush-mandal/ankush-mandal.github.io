@@ -668,3 +668,20 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
   .case-steps { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .case-steps dd { margin-bottom: 10px; }
 }
+
+/* ---------- Research page: equations ---------- */
+.topic-math { grid-column: 1 / -1; min-width: 0; }
+.topic-math h4:not(:first-child) { margin-top: 30px; }
+.equation {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface);
+}
+.equation:has(math + math) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 44px; }
+.equation math { font-size: 1.15rem; }
+.equation:has(math + math) math { width: auto; margin: 0; }
+.math-figure { margin-top: 22px; }
+.math-figure:has(img[src$="rkl_stages.svg"]) { max-width: 760px; margin-inline: auto; }

@@ -39,7 +39,7 @@
 <section class="page-hero">
   <div class="container">
     <h1>Methods &amp; software</h1>
-    <p>I develop finite-volume solvers and physics modules for the PLUTO simulation code, along with parallel tools for analyzing three-dimensional simulations. Three case studies below show how I approach a problem, test the solution and measure the result.</p>
+    <p>I develop finite-volume solvers and physics modules for the PLUTO simulation code, along with parallel tools for analyzing three-dimensional simulations. Four case studies below show how I approach a problem, test the solution and measure the result.</p>
     <div class="actions">
       <a class="btn secondary" href="#poisson-solvers">Poisson solvers</a>
       <a class="btn secondary" href="#mhd-and-dust">MHD and dust</a>
@@ -53,7 +53,7 @@
     <h2 id="poisson-title">Parallel Poisson solvers</h2>
     <article class="card method-card case-study" id="spectral-multigrid">
       <div class="case-text">
-        <h3>Spectral–multigrid solver for curved grids</h3>
+        <h3>Spectral–multigrid solver for curvilinear grids</h3>
         <dl class="case-steps">
           <dt>Problem</dt>
           <dd>Gravity links every cell to every other cell, so it is hard to compute in parallel. Spherical and cylindrical grids add cells of very different sizes and open outer boundaries.</dd>
@@ -171,23 +171,44 @@
         <span class="module-status">Public module</span>
       </div>
     </article>
-    <div class="grid two">
-      <article class="card method-card">
-        <h3>Sink-particle module</h3>
-        <p>I implemented accreting particles in PLUTO to represent gravitational collapse below the grid scale, including a prescription for forming star clusters.</p>
+    <article class="card method-card case-study" id="sink-particles">
+      <div class="case-text">
+        <h3>Sink particles for collapsing gas</h3>
+        <dl class="case-steps">
+          <dt>Problem</dt>
+          <dd>When gas collapses under its own gravity, its density rises without limit. The time step shrinks and the simulation stalls just as the first star forms.</dd>
+          <dt>Approach</dt>
+          <dd>I replace gas that is too dense to resolve with a particle that moves, attracts and accretes. Five checks, such as inflow and bound energy, help avoid false detections in shocks. Mass, momentum and angular momentum pass from the gas to the particle without loss. Particles take several small steps within each gas step, which keeps close orbits accurate.</dd>
+          <dt>Testing</dt>
+          <dd>Orbits of particle pairs, motion in a fixed gravity field, a collapsing sphere with a known solution, and a rotating cloud that breaks into fragments.</dd>
+          <dt>Result</dt>
+          <dd><strong>Accretion rates within 4% of theory</strong> in ten simulations, over a 40-fold range of rates.</dd>
+          <dt>Extension</dt>
+          <dd>For whole galaxies, where stars are far too small to resolve, particles stand for star clusters. They form in clouds identified by the clump finder above.</dd>
+          <dt>Where this applies</dt>
+          <dd>Moving particles coupled to a fluid on a grid, as in sprays, dust and plasma simulations.</dd>
+        </dl>
+        <div class="project-links">
+          <a class="project-link" href="research.html#sink-particle">Use in my research</a>
+        </div>
         <span class="module-status">
           Private module<sup><a href="#private-module-note"
           aria-label="Read the public release note">*</a></sup>
         </span>
-      </article>
-      <article class="card method-card">
-        <h3>Turbulence-regulated star formation</h3>
-        <p>I developed a subgrid model that uses local turbulence to estimate star formation in gas disturbed by relativistic jets.</p>
-        <div class="project-links">
-          <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Model and simulation results</a>
-        </div>
-      </article>
-    </div>
+      </div>
+      <figure class="media">
+        <img class="research-figure" src="assets/images/Shu_comparison.svg" width="630" height="480"
+             alt="Accretion rate against strength of gravity: ten simulations follow the theoretical curve" loading="lazy">
+        <figcaption class="media-note">Accretion rate onto a particle in a collapsing gas sphere, for ten simulations with increasingly strong gravity. The line is the theoretical solution of Shu (1977).</figcaption>
+      </figure>
+    </article>
+    <article class="card method-card">
+      <h3>Turbulence-regulated star formation</h3>
+      <p>I developed a subgrid model that uses local turbulence to estimate star formation in gas disturbed by relativistic jets.</p>
+      <div class="project-links">
+        <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Model and simulation results</a>
+      </div>
+    </article>
     <p id="private-module-note" class="module-note">
       <strong>*</strong> A public release is planned once our ongoing group
         and collaborative projects are complete. If you’re interested in
