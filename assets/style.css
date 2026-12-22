@@ -680,8 +680,12 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
   border-radius: 0 10px 10px 0;
   background: var(--surface);
 }
-.equation:has(math + math) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 44px; }
-.equation math { font-size: 1.15rem; }
-.equation:has(math + math) math { width: auto; margin: 0; }
+/* Several \[ ... \] in one box sit side by side and stack on phones. */
+.equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: safe center; gap: 14px 44px; }
+.equation .katex-display { margin: 0; }
+@media (max-width: 560px) {
+  .equation { padding-inline: 12px; }
+  .equation .katex { font-size: 1em; }
+}
 .math-figure { margin-top: 22px; }
 .math-figure:has(img[src$="rkl_stages.svg"]) { max-width: 760px; margin-inline: auto; }
