@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ankush Mandal develops finite-volume solvers and parallel simulation tools for computational fluid dynamics and astrophysics.">
+  <meta name="description" content="Ankush Mandal is a computational physicist who develops finite-volume solvers and parallel HPC software for computational fluid dynamics and astrophysics.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ankush Mandal | Computational Astrophysicist &bull; Scientific Software">
-  <meta property="og:description" content="Ankush Mandal develops finite-volume solvers and parallel simulation tools for computational fluid dynamics and astrophysics.">
+  <meta property="og:title" content="Ankush Mandal | Computational Physicist &bull; CFD &amp; HPC Software Developer">
+  <meta property="og:description" content="Ankush Mandal is a computational physicist who develops finite-volume solvers and parallel HPC software for computational fluid dynamics and astrophysics.">
   <meta property="og:url" content="https://ankush-mandal.github.io/">
   <meta property="og:image" content="https://ankush-mandal.github.io/assets/images/simulation-hero.webp">
   <meta property="og:image:alt" content="Visualization of a fluid simulation">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Ankush Mandal | Computational Astrophysicist &bull; Scientific Software</title>
+  <title>Ankush Mandal | Computational Physicist &bull; CFD &amp; HPC Software Developer</title>
   <link rel="canonical" href="https://ankush-mandal.github.io/">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
   <link rel="stylesheet" href="assets/style.css">
@@ -47,21 +47,31 @@
   <div class="container hero-personal">
     <div class="hero-identity">
       <h1 id="home-title">Ankush Mandal</h1>
-      <p class="hero-role">Computational Astrophysicist &bull; Scientific Software</p>
+      <p class="hero-role">Computational Physicist &bull; CFD &amp; HPC Software Developer</p>
     </div>
     <img class="hero-portrait" src="assets/images/profile-web.webp"
          width="720" height="828" alt="Portrait of Ankush Mandal">
     <div class="hero-details">
-      <p class="hero-affiliation">Postdoctoral researcher at the Leibniz Institute for Astrophysics Potsdam</p>
-      <p class="lead">I build finite-volume solvers and parallel simulation tools for compressible and magnetized flows. I use them to study gravitational instability and fragmentation in protoplanetary disks.</p>
+      <p class="hero-affiliation">Postdoctoral researcher in astrophysics at the Leibniz Institute for Astrophysics Potsdam</p>
+      <p class="lead">I develop finite-volume solvers and parallel software for complex flows, and run them on supercomputers. I use them to study how planets and stars form, and how black holes shape their galaxies.</p>
       <div class="actions">
         <a class="btn primary" href="research.html">Research</a>
         <a class="btn primary" href="methods.html">Software projects</a>
-        <!--
+        <a class="btn secondary" href="assets/cv.pdf">Academic CV (PDF)</a>
         <a class="btn secondary" href="assets/industry-resume.pdf">Industry résumé (PDF)</a>
-        -->
       </div>
     </div>
+  </div>
+</section>
+
+<section class="key-numbers" aria-label="Key numbers">
+  <div class="container">
+    <ul class="number-grid">
+      <li><strong class="metric">7+ years</strong><span>in computational fluid dynamics and high-performance computing</span></li>
+      <li><strong class="metric">4,096 cores</strong><span>in scaling tests of my <a href="methods.html#spectral-multigrid">parallel gravity solver</a></span></li>
+      <li><strong class="metric">19 million</strong><span>CPU-hours <a href="cv.html">awarded as principal investigator</a> for 2026–2027</span></li>
+      <li><strong class="metric">6 papers</strong><span>as first author in <a href="publications.html">peer-reviewed journals</a>, plus 3 as co-author</span></li>
+    </ul>
   </div>
 </section>
 
@@ -70,21 +80,48 @@
     <h2 id="selected-work-title">Selected work</h2>
     <div class="grid three">
       <article class="card work-card">
-        <h3>Fragmentation in protoplanetary disks</h3>
-        <p>Global 3D simulations of spiral structure, disk fragmentation and the survival of gravitationally bound clumps.</p>
-        <a class="project-link" href="research.html#disk-research">Research and simulation movie</a>
+        <img class="card-image" src="assets/images/card-solver.webp" width="800" height="500"
+             alt="Simulated gas ring breaking into dense clumps">
+        <h3>Fast parallel solvers</h3>
+        <p>Two multigrid Poisson solvers in C and MPI for the PLUTO code. One was about <strong>15 times faster</strong> than Gauss–Seidel relaxation in a 3D test.</p>
+        <a class="project-link" href="methods.html#poisson-solvers">Solver case studies</a>
       </article>
       <article class="card work-card">
-        <h3>Parallel Poisson solvers</h3>
-        <p>Developed Cartesian and curvilinear solvers for PLUTO. Benchmarked the spectral–multigrid solver on up to <strong>4,096 CPU cores</strong>.</p>
-        <a class="project-link" href="methods.html#poisson-solvers">Solver implementations and benchmarks</a>
+        <img class="card-image" src="assets/images/card-disk.webp" width="800" height="500"
+             alt="Spiral arms in a simulated protoplanetary disk">
+        <h3>Planet-forming disks</h3>
+        <p>Global 3D simulations that test when a disk around a young star breaks up into clumps, and what magnetic fields change.</p>
+        <a class="project-link" href="research.html#disk-research">Research and simulation movies</a>
       </article>
       <article class="card work-card">
-        <h3>MHD and gas–dust solvers</h3>
-        <p>Implemented ambipolar diffusion, Hall MHD, a Boris-corrected HLLD solver and implicit gas–dust drag.</p>
-        <a class="project-link" href="methods.html#mhd-and-dust">MHD and dust projects</a>
+        <img class="card-image" src="assets/images/card-flow.webp" width="800" height="500"
+             alt="Dense gas cloud being shredded by a fast wind">
+        <h3>High-speed, multiphase flow</h3>
+        <p>Simulations of shocks, turbulence and radiative cooling as winds and jets from black holes hit dense gas clouds.</p>
+        <a class="project-link" href="research.html#shock-cloud">Wind–cloud simulations</a>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section alt skills-section" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 id="skills-title">What I work with</h2>
+    <div class="skills-grid">
+      <div>
+        <h3>Numerical methods</h3>
+        <p>Finite-volume and Godunov schemes, Riemann solvers, multigrid, Fourier methods, implicit solvers for stiff problems</p>
+      </div>
+      <div>
+        <h3>Software and HPC</h3>
+        <p>C, Python and MPI on Linux clusters with Slurm. Also C++, Fortran, OpenMP and CUDA</p>
+      </div>
+      <div>
+        <h3>Testing and analysis</h3>
+        <p>Grid convergence, analytical benchmarks, conservation checks, scaling tests, analysis and visualization of 3D data</p>
+      </div>
+    </div>
+    <p class="contact-line">Interested in working together? <a class="project-link" href="contact.html">Get in touch</a></p>
   </div>
 </section>
 </main>
@@ -116,6 +153,14 @@
         <img class="scholar-logo"
             src="assets/icons/scholar.png"
             alt="Google Scholar">
+      </a>
+
+      <a href="https://de.linkedin.com/in/ankush-mandal-201010139"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="LinkedIn"
+         title="LinkedIn">
+        <img src="assets/icons/linkedin.png" alt="LinkedIn">
       </a>
 
       <a href="https://github.com/ankush-mandal/ankush-mandal.github.io"

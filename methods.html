@@ -39,7 +39,7 @@
 <section class="page-hero">
   <div class="container">
     <h1>Methods &amp; software</h1>
-    <p>I develop finite-volume solvers and physics modules for the PLUTO simulation code, along with parallel tools for analysing three-dimensional simulations.</p>
+    <p>I develop finite-volume solvers and physics modules for the PLUTO simulation code, along with parallel tools for analyzing three-dimensional simulations. Three case studies below show how I approach a problem, test the solution and measure the result.</p>
     <div class="actions">
       <a class="btn secondary" href="#poisson-solvers">Poisson solvers</a>
       <a class="btn secondary" href="#mhd-and-dust">MHD and dust</a>
@@ -51,32 +51,63 @@
 <section class="section project-section" id="poisson-solvers" aria-labelledby="poisson-title">
   <div class="container">
     <h2 id="poisson-title">Parallel Poisson solvers</h2>
-    <div class="grid two">
-      <article class="card method-card">
-        <h3>Spectral–multigrid solver</h3>
-        <p>I developed a finite-volume solver for self-gravity on spherical and cylindrical grids in PLUTO. It uses FFTW for the azimuthal Fourier transform and MPI-parallel multigrid for the resulting two-dimensional Helmholtz equations.</p>
-        <p class="project-result"><strong>Verified second-order convergence</strong> against analytical solutions and ran weak-scaling tests on up to <strong>4,096 CPU cores</strong>.</p>
+    <article class="card method-card case-study" id="spectral-multigrid">
+      <div class="case-text">
+        <h3>Spectral–multigrid solver for curved grids</h3>
+        <dl class="case-steps">
+          <dt>Problem</dt>
+          <dd>Gravity links every cell to every other cell, so it is hard to compute in parallel. Spherical and cylindrical grids add cells of very different sizes and open outer boundaries.</dd>
+          <dt>Approach</dt>
+          <dd>A Fourier transform (FFTW) in the azimuthal direction splits the 3D problem into independent 2D Helmholtz equations. I solve these with MPI-parallel multigrid, in C, inside PLUTO.</dd>
+          <dt>Testing</dt>
+          <dd>Second-order convergence against analytical solutions, with a maximum error below 0.1% in a two-sphere test. A dynamic test reproduces the growth rate predicted by theory.</dd>
+          <dt>Result</dt>
+          <dd><strong>Gravity costs less than the magnetized-flow update at every core count from 1 to 4,096</strong>, so it is no longer the bottleneck.</dd>
+          <dt>Where this applies</dt>
+          <dd>Poisson and Helmholtz equations also appear in incompressible CFD (pressure), electrostatics and steady heat conduction.</dd>
+        </dl>
         <div class="project-links">
           <a class="project-link" href="https://doi.org/10.3847/1538-4365/ae7e7a">Paper and benchmarks</a>
+          <a class="project-link" href="research.html#spectral-multigrid">More results</a>
         </div>
         <span class="module-status">
           Private module<sup><a href="#private-module-note"
           aria-label="Read the public release note">*</a></sup>
         </span>
-      </article>
-      <article class="card method-card">
+      </div>
+      <figure class="media">
+        <img class="research-figure" src="assets/images/weak_scaling_sph.svg" width="628" height="484"
+             alt="Time per cell update against core count for the Poisson solver and the MHD update" loading="lazy">
+        <figcaption class="media-note">Weak scaling on spherical grids, with constant work per core. The Poisson solver (blue) becomes more expensive with core count but stays below the MHD update (magenta).</figcaption>
+      </figure>
+    </article>
+    <article class="card method-card case-study" id="cartesian-solver">
+      <div class="case-text">
         <h3>Cartesian self-gravity module</h3>
-        <p>I built a three-dimensional multigrid Poisson solver using Runge–Kutta–Legendre relaxation. I coupled it to PLUTO’s hydrodynamics solver and released the self-gravity module publicly.</p>
-        <p class="project-result">The paper compares convergence with Gauss–Seidel and successive over-relaxation.</p>
+        <dl class="case-steps">
+          <dt>Problem</dt>
+          <dd>Classic iterative solvers converge slowly (Gauss–Seidel) or depend on a parameter that has to be tuned (successive over-relaxation).</dd>
+          <dt>Approach</dt>
+          <dd>I treated the Poisson equation as a diffusion problem and solved it with Runge–Kutta–Legendre steps, which update all cells in parallel. Multigrid speeds it up further.</dd>
+          <dt>Testing</dt>
+          <dd>Compared with analytical solutions and standard collapse and fragmentation tests, coupled to PLUTO’s flow solver.</dd>
+          <dt>Result</dt>
+          <dd><strong>About 15 times faster than Gauss–Seidel and 2 times faster than over-relaxation</strong> on 128 cores, without multigrid. Communication fell from about 23% to 13% of the run time.</dd>
+          <dt>Where this applies</dt>
+          <dd>Elliptic and diffusion problems on regular grids where communication between processors limits speed.</dd>
+        </dl>
         <div class="project-links">
           <a class="project-link" href="https://bitbucket.org/mankush/pluto-4.4-self-gravity-patch">Source code</a>
           <a class="project-link" href="https://doi.org/10.3847/1538-4365/aced0a">Methods paper</a>
         </div>
-        <span class="module-status">
-          Public module
-        </span>
-      </article>
-    </div>
+        <span class="module-status">Public module</span>
+      </div>
+      <figure class="media">
+        <img class="research-figure" src="assets/images/Performance_RKL.svg" width="502" height="384"
+             alt="Bar chart of total and communication time for three iterative solvers" loading="lazy">
+        <figcaption class="media-note">Total run time (red) and communication time (blue) for Gauss–Seidel (GS), successive over-relaxation (SOR) and Runge–Kutta–Legendre (RKL), without multigrid.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -115,18 +146,29 @@
 <section class="section project-section" id="particles-and-analysis" aria-labelledby="particles-title">
   <div class="container">
     <h2 id="particles-title">Particles, subgrid models and analysis</h2>
-    <div class="grid three">
-      <article class="card method-card">
+    <article class="card method-card case-study case-study-text" id="clump-finder">
+      <div class="case-text">
         <h3>Parallel clump finder</h3>
-        <p>I developed a parallel algorithm based on FellWalker to detect and characterize dense gas structures in 3D simulations.</p>
+        <dl class="case-steps">
+          <dt>Problem</dt>
+          <dd>A 3D simulation can contain many irregular gas clouds. Measuring each one first requires deciding which cells belong to which cloud.</dd>
+          <dt>Approach</dt>
+          <dd>I built a parallel version of the FellWalker algorithm, which follows the steepest path uphill from each cell to a density peak. I replaced its fixed merging threshold with one that adapts to the height of neighboring peaks.</dd>
+          <dt>Testing</dt>
+          <dd>Checked on synthetic random fields with different merging thresholds.</dd>
+          <dt>Result</dt>
+          <dd><strong>Star formation measured cloud by cloud</strong> in galaxy simulations, as used in our 2021 paper on jets.</dd>
+          <dt>Where this applies</dt>
+          <dd>Segmenting connected structures in large 3D datasets, such as volumetric images.</dd>
+        </dl>
         <div class="project-links">
-          <a class="project-link" href="https://bitbucket.org/mankush/parallelclumpfind">Source Code</a>
-          <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Methods &amp; Application</a>
+          <a class="project-link" href="https://bitbucket.org/mankush/parallelclumpfind">Source code</a>
+          <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Method and application</a>
         </div>
-        <span class="module-status">
-          Public module
-        </span>
-      </article>
+        <span class="module-status">Public module</span>
+      </div>
+    </article>
+    <div class="grid two">
       <article class="card method-card">
         <h3>Sink-particle module</h3>
         <p>I implemented accreting particles in PLUTO to represent gravitational collapse below the grid scale, including a prescription for forming star clusters.</p>
@@ -193,6 +235,14 @@
         <img class="scholar-logo"
             src="assets/icons/scholar.png"
             alt="Google Scholar">
+      </a>
+
+      <a href="https://de.linkedin.com/in/ankush-mandal-201010139"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="LinkedIn"
+         title="LinkedIn">
+        <img src="assets/icons/linkedin.png" alt="LinkedIn">
       </a>
 
       <a href="https://github.com/ankush-mandal/ankush-mandal.github.io"

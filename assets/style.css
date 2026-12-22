@@ -595,3 +595,76 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
 .research-topic > div > h4:first-child { margin-top: .4rem; }
 
 .group-intro { font-size: 1.08rem; }
+
+/* ---------- Homepage: key numbers, card images, skills ---------- */
+.key-numbers {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+}
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.number-grid .metric {
+  display: block;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+}
+.number-grid span { color: var(--muted); font-size: .93rem; line-height: 1.5; display: block; }
+.number-grid a { text-decoration: underline; text-underline-offset: .2em; }
+
+.work-card { overflow: hidden; }
+.card-image {
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: -24px -24px 20px;
+}
+
+.skills-section { padding: 42px 0; }
+.skills-section h2 { font-size: clamp(1.65rem, 3.6vw, 2.4rem); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 36px;
+}
+.skills-grid p { color: var(--muted); margin-bottom: 0; }
+.contact-line { margin: 28px 0 0; }
+
+/* ---------- Methods page: case studies ---------- */
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.case-study-text { grid-template-columns: minmax(0, 1fr); }
+.case-study h3 { font-size: 1.45rem; }
+.case-study .media { box-shadow: none; }
+.case-steps {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 0 0 14px;
+}
+.case-steps dt { color: var(--accent); font-weight: 750; }
+.case-steps dd { margin: 0; color: var(--muted); }
+.case-steps dd strong { color: var(--text); }
+.case-study .module-status { margin: 14px 0 0; }
+
+@media (max-width: 850px) {
+  .number-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-grid, .case-study { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .case-steps { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .case-steps dd { margin-bottom: 10px; }
+}
