@@ -97,7 +97,8 @@
           <dd>Elliptic and diffusion problems on regular grids where communication between processors limits speed.</dd>
         </dl>
         <div class="project-links">
-          <a class="project-link" href="https://bitbucket.org/mankush/pluto-4.4-self-gravity-patch">Source code</a>
+          <a class="project-link" href="https://github.com/mandal-ankush/Poisson-Solvers">Standalone solvers</a>
+          <a class="project-link" href="https://bitbucket.org/mankush/pluto-4.4-self-gravity-patch">PLUTO module</a>
           <a class="project-link" href="https://doi.org/10.3847/1538-4365/aced0a">Methods paper</a>
         </div>
         <span class="module-status">Public module</span>
@@ -155,14 +156,14 @@
           <dt>Approach</dt>
           <dd>I built a parallel version of the FellWalker algorithm, which follows the steepest path uphill from each cell to a density peak. I replaced its fixed merging threshold with one that adapts to the height of neighboring peaks.</dd>
           <dt>Testing</dt>
-          <dd>Checked on synthetic random fields with different merging thresholds.</dd>
+          <dd>Checked on synthetic random fields with different merging thresholds. Automated tests compare the code with known answers and confirm <strong>identical results on up to 8 processes</strong>.</dd>
           <dt>Result</dt>
           <dd><strong>Star formation measured cloud by cloud</strong> in galaxy simulations, as used in our 2021 paper on jets.</dd>
           <dt>Where this applies</dt>
           <dd>Segmenting connected structures in large 3D datasets, such as volumetric images.</dd>
         </dl>
         <div class="project-links">
-          <a class="project-link" href="https://bitbucket.org/mankush/parallelclumpfind">Source code</a>
+          <a class="project-link" href="https://github.com/mandal-ankush/ParallelClumpFind">Source code</a>
           <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Method and application</a>
         </div>
         <span class="module-status">Public module</span>
@@ -245,11 +246,11 @@
         <img src="assets/icons/linkedin.png" alt="LinkedIn">
       </a>
 
-      <a href="https://github.com/ankush-mandal/ankush-mandal.github.io"
+      <a href="https://github.com/mandal-ankush"
          target="_blank"
          rel="noopener noreferrer"
-         aria-label="Website source on GitHub"
-         title="Website source on GitHub">
+         aria-label="GitHub"
+         title="GitHub">
         <img src="assets/icons/github.png" alt="GitHub">
       </a>
 
