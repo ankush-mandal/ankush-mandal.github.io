@@ -62,33 +62,38 @@ document.querySelectorAll("[data-year]").forEach(element => {
   element.textContent = new Date().getFullYear();
 });
 
-const mediaLayouts = ["media-portrait", "media-square", "media-landscape", "media-ultrawide"];
-
-function updateMediaLayout(media, width, height) {
-  const topic = media.closest(".research-topic");
-  if (!topic || !width || !height) return;
+// Size a single figure from its aspect ratio; the text takes the remaining width.
+// Figures inside a .video-pair only need their ratio, for --media-height.
+function updateMediaLayout(figure, width, height) {
+  if (!width || !height) return;
 
   const ratio = width / height;
-  let layout = "media-landscape";
-  if (ratio < 0.82) {
-    layout = "media-portrait";
-  } else if (ratio < 1.25) {
-    layout = "media-square";
-  } else if (ratio > 2.05) {
-    layout = "media-ultrawide";
-  }
-  topic.classList.remove(...mediaLayouts);
-  topic.classList.add(layout);
+  figure.style.setProperty("--media-ratio", ratio.toFixed(4));
+
+  const topic = figure.parentElement;
+  if (!topic.classList.contains("research-topic")) return;
+  topic.style.setProperty("--media-ratio", ratio.toFixed(4));
+  // The square root gives figures of different shapes a similar area.
+  topic.style.setProperty("--media-scale", Math.sqrt(ratio).toFixed(3));
+  topic.classList.toggle("media-ultrawide", ratio > 2.05);
 }
 
-document.querySelectorAll(".research-topic video").forEach(video => {
-  const update = () => updateMediaLayout(video, video.videoWidth, video.videoHeight);
-  if (video.readyState >= 1) update();
-  else video.addEventListener("loadedmetadata", update, { once: true });
-});
+document.querySelectorAll(".research-topic .media").forEach(figure => {
+  const media = figure.querySelector("video, img");
+  if (!media) return;
 
-document.querySelectorAll(".research-topic img.research-figure").forEach(image => {
-  const update = () => updateMediaLayout(image, image.naturalWidth, image.naturalHeight);
-  if (image.complete) update();
-  else image.addEventListener("load", update, { once: true });
+  // The width and height attributes give the shape before anything downloads.
+  const width = Number(media.getAttribute("width"));
+  const height = Number(media.getAttribute("height"));
+  if (width && height) {
+    updateMediaLayout(figure, width, height);
+  } else if (media instanceof HTMLVideoElement) {
+    const update = () => updateMediaLayout(figure, media.videoWidth, media.videoHeight);
+    if (media.readyState >= 1) update();
+    else media.addEventListener("loadedmetadata", update, { once: true });
+  } else {
+    const update = () => updateMediaLayout(figure, media.naturalWidth, media.naturalHeight);
+    if (media.complete) update();
+    else media.addEventListener("load", update, { once: true });
+  }
 });

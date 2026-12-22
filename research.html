@@ -48,17 +48,24 @@
 
     <nav class="actions research-nav" aria-label="Research groups">
       <a class="btn secondary" href="#disk-research">Disks and planet formation</a>
+      <a class="btn secondary" href="#cloud-research">Molecular clouds and turbulence</a>
       <a class="btn secondary" href="#agn-research">AGN feedback and cloud survival</a>
       <a class="btn secondary" href="#numerical-methods">Numerical methods</a>
     </nav>
 
     <!---    +++++++++++++++++++++ Disk and planet formation ++++++++++++++++++++++++++++++      -->
 
+
     <section class="research-group" id="disk-research" aria-labelledby="disk-research-title">
       <h2 id="disk-research-title">Disks and planet formation</h2>
+      <p class="group-intro">Planets are born in disks of gas and dust around young stars. When such a disk is massive and cools quickly, its own gravity can
+        break it into dense clumps, a possible fast route to giant planets and brown dwarfs. My work asks when this happens,
+        whether the clumps survive, and how the answer depends on magnetic fields, outflows and the environment in which the disk
+        forms.</p>
 
       <div class="research-projects">
-        <article class="research-topic media-square" id="disk-fragmentation">
+      <!---
+        <article class="research-topic" id="disk-fragmentation">
           <div>
             <h3>Gravitational instability and fragmentation in protoplanetary disks</h3>
             <p>I use global three-dimensional simulations to study the evolution of massive protoplanetary disks. I focus on spiral structure, thermal regulation, and what determines whether a gravitationally bound fragment survives.</p>
@@ -75,52 +82,92 @@
             </figcaption>
           </figure>
         </article>
-
+        --->
         <!---    ====================== OA vs no OA =========================      -->
 
         <article class="research-topic" id="orbital-advection">
-          <div>
+          <div class="topic-lead">
             <h3>Can disk fragments become planets?</h3>
             <p><strong>How orbital advection changes fragment survival</strong></p>
-            <p>To become a planet, a fragment born in a gravitationally unstable disk
-              must first survive. I restart global 3D simulations from the same state
-              after fragments have formed and follow them with and without orbital
-              advection. In these comparisons, more fragments remain gravitationally
-              bound with orbital advection. The result shows why the choice of
-              numerical scheme matters when estimating how many fragments could
-              survive long enough to grow into planets.</p>
+            <p>A massive disk becomes gravitationally unstable when its own gravity overcomes gas pressure and rotation. Spiral arms form first.
+              If the gas also cools fast enough, the arms cannot support themselves and collapse into clumps. Forming a clump is
+              only the first step, however. To become a giant planet or a brown dwarf, it must hold together while the disk's
+              rotation shears it, spiral arms pass through it and other clumps come close.</p>
           </div>
+
+          <div>
+            <p>This makes simulations delicate. In a disk, the gas orbits much faster than it moves in any other direction, and simply carrying
+              it around the grid introduces numerical diffusion that can smear out small, dense objects. Orbital advection avoids
+              much of this by treating the mean rotation separately from the remaining motion.</p>
+            <p>To measure how much this matters, I run pairs of global 3D simulations that start from the same state and differ only in the use
+              of orbital advection. In the movie, the gas cools in about one dynamical time (β = 1). Both disks have the same
+              spiral pattern at first, and in both the arms soon break into clumps.</p>
+          </div>
+
           <figure class="media">
-            <video controls muted loop playsinline preload="none" width="1200" height="1040"
+            <video controls muted loop playsinline preload="none" width="4952" height="2638"
                    poster="assets/images/Sigma_beta1.0_FARGO_vs_noFARGO-poster.jpg"
-                   aria-label="Simulation of gravitational instability in a protoplanetary disk">
+                   aria-label="Side-by-side disk simulations with and without orbital advection; more compact clumps survive with it">
               <source src="assets/movies/Sigma_beta1.0_FARGO_vs_noFARGO.mp4" type="video/mp4">
             </video>
             <figcaption class="media-note">
-              A simulation of a self-gravitating protoplanetary disk.
+              Surface density of a self-gravitating disk with rapid cooling (β = 1), with orbital advection (left) and without it (right).
+              Both runs start from the same spiral state and break into clumps. By the end, several compact clumps remain on the left,
+              while those on the right are fewer and more diffuse.
               <a class="project-link" href="assets/movies/Sigma_beta1.0_FARGO_vs_noFARGO.mp4">Full-resolution movie</a>
             </figcaption>
           </figure>
+
+          <div class="topic-closing">
+            <p>After that, they part ways. With orbital advection, several clumps contract into compact, gravitationally bound objects that keep
+              orbiting until the end of the movie. Without it, most become more diffuse and dissolve back into the spiral arms.
+              Nothing about the physics of the disk has changed, only the way its rotation is computed.</p>
+            <p>The result is a warning for how we interpret such simulations. Predictions of how many planets or brown dwarfs form by disk
+              fragmentation depend on counting the clumps that survive, and that number can be underestimated if numerical
+              diffusion destroys them.</p>
+          </div>
         </article>
 
         <!---    ====================== HD vs MHD =========================      -->
 
         <article class="research-topic" id="fragmentation-mhd">
-          <div>
+          <div class="topic-lead">
             <h3>How do magnetic fields shape disk fragmentation?</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
+            <p>Most simulations of disk fragmentation leave out magnetic fields, although real disks inherit them from the clouds in which they
+              form. Their effect is not obvious in advance. Magnetic pressure can support the gas against collapse, and magnetic
+              forces can carry angular momentum through the disk and change where mass collects. The spiral arms can in turn
+              stretch and amplify the field.</p>
           </div>
+
+          <div>
+            <p>I compare disks that cool at the same rate (β = 2), one purely hydrodynamic (HD) and one magnetized (MHD). At the start of the
+              movie, the hydrodynamic disk already has the stronger, sharper spiral arms. Its arms break up first, and dense
+              clumps appear while the magnetized disk is still dominated by smoother, more tightly wound spirals.</p>
+            <p>The magnetized disk catches up later. Its arms also fragment, and by the end both disks contain several clumps. In this pair, the
+              magnetic field appears to delay fragmentation but not to prevent it.</p>
+          </div>
+
           <figure class="media">
-            <video controls muted loop playsinline preload="none" width="1200" height="1040"
+            <video controls muted loop playsinline preload="none" width="4952" height="2638"
                    poster="assets/images/Sigma_HD_vs_MHD_beta2.0-poster.jpg"
-                   aria-label="Simulation of gravitational instability in a protoplanetary disk">
+                   aria-label="Side-by-side disk simulations without and with magnetic fields; both form spiral arms and clumps">
               <source src="assets/movies/Sigma_HD_vs_MHD_beta2.0.mp4" type="video/mp4">
             </video>
             <figcaption class="media-note">
-              A simulation of a self-gravitating protoplanetary disk.
+              Surface density of a self-gravitating disk (β = 2) without magnetic fields (left) and with them (right).
+              Clumps appear earlier in the non-magnetic disk, but both disks eventually fragment.
               <a class="project-link" href="assets/movies/Sigma_HD_vs_MHD_beta2.0.mp4">Full-resolution movie</a>
             </figcaption>
           </figure>
+
+          <div class="topic-closing">
+            <p>A delay can still matter. A disk that stays smooth for longer has more time to lose mass to its star, which may leave less
+              material for planets. I am now studying how the field changes angular momentum transport and the properties of the
+              clumps. The next step is to add dust, which can collect in dense spiral arms and clumps and provide the solid
+              material for planetary cores. This work is supported by an allocation of 19 million CPU-hours at the NHR center at
+              TU Dresden.</p>
+            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+          </div>
         </article>
 
         <!---    ====================== fragmentation from outflows =========================      -->
@@ -128,35 +175,44 @@
         <article class="research-topic" id="fragmentation-outflow">
           <div>
             <h3>Can protostellar outflows trigger early disk fragmentation?</h3>
-            <p>Young stellar objects are known to drive outflows in the form of collimated jets and wide-angle winds which are generated in the inner regions
-            of accretion discs. Specifically the class 0 objects i.e., protostars which are still embedded in the dusty envelope are found to drive the strongest
-            outflows. Therefore, the evolution of the circumstellar disk, which will eventually turn into the protoplanetary discs, around these objects may
-            strongly be affected by these kinds of outflows.
-
-              These high-velocity streams of material carry immense kinetic energy, imparting momentum to the surrounding disk. Consequently, they play a dual role
-              in both shaping and sculpting the protoplanetary disk structure. The interaction between outflows and the disk regulates the accretion processes,
-              influencing the distribution of material and potentially determining the characteristics of emerging planetary systems.
-            </p>
-            <p>
-            Furthermore, the expanding cocoon formed by the jets and winds exerts pressure both above and below the disk, inducing compression within the disk.
-            This compression can yield distinctive substructures within the disk and, under specific conditions, might even trigger gravitational fragmentation
-            of the self-gravitating disk. Moreover, in the earlier phases of its evolution, when small dust grains are coupled with the gas, these zones of
-            heightened density can harbor a more substantial concentration of dust particles. Within these locales, dust grains could amalgamate through collisions,
-            potentially serving as pivotal hotspots for the genesis of planetesimals.
-            </p>
+            <p>Young protostars do not only collect gas; they also throw some of it back out. Collimated jets and wide-angle winds are launched
+              from the inner disk and are strongest in the Class 0 phase, when the protostar is still buried in its envelope and
+              the disk is just forming. This is also when the disk is most massive relative to its star, and so closest to
+              breaking up under its own gravity.</p>
+            <p>Outflows are usually seen as a way to remove mass and angular momentum. They may also act on the disk from outside. As a jet
+              pushes through the envelope, it inflates a hot cocoon that presses on the disk from above and below. If this
+              squeezes the gas enough, a disk that would otherwise stay stable could fragment.</p>
+            <p>The simulations below follow a rotating core from its initial collapse to the formation of a disk, seen face-on. The view zooms in
+              by a factor of about eight as the disk forms at the center.</p>
           </div>
 
-          <div class="video-pair video-pair-vertical">
+          <div class="video-pair video-pair-horizontal" style="--media-height: 500px">
             <figure class="media">
-              <img class="research-figure" src="assets/movies/nooutflow_proj_xy.gif"
-                  alt="Animated simulation slice from run C42" loading="lazy">
-              <figcaption class="media-note">Run C42</figcaption>
+              <img class="research-figure" src="assets/movies/nooutflow_proj_xy.gif" width="927" height="995"
+                  alt="Face-on surface density of a collapsing core forming a smooth, ringed disk" loading="lazy">
+              <figcaption class="media-note">
+                Without an outflow: the core collapses into a smooth disk with rings around a single protostar. The view zooms in over time.
+              </figcaption>
             </figure>
             <figure class="media">
-              <img class="research-figure" src="assets/movies/outflow_proj_xy.gif"
-                  alt="Animated simulation slice from run GC42" loading="lazy">
-              <figcaption class="media-note">Run GC42</figcaption>
+              <img class="research-figure" src="assets/movies/outflow_proj_xy.gif" width="623" height="666"
+                  alt="Face-on surface density of a disk with spiral arms and several fragments" loading="lazy">
+              <figcaption class="media-note">
+                With an outflow: the disk develops strong spiral arms and breaks up, forming several additional objects (black dots).
+                The color scale differs from the run without an outflow.
+              </figcaption>
             </figure>
+          </div>
+
+          <div>
+            <p>The two disks look completely different. Without an outflow, the disk grows steadily and stays almost axisymmetric, with a set of
+              concentric rings around a single protostar. With an outflow, two strong spiral arms appear early. They stretch,
+              break up and form several additional dense objects, some of which are later flung outward.</p>
+            <p>If this holds more generally, the earliest and most violent phase of star formation could also be when some companions or giant
+              planets are seeded. The compressed regions may matter for smaller bodies too. Dust grains that move with the gas
+              would be concentrated there, where they could collide, stick and grow towards planetesimals.</p>
+            <p>This work continues in the PhD project of Noa Marie Hoffmann, whom I co-supervise. It adds a more realistic equation of state and
+              magnetic fields.</p>
           </div>
         </article>
 
@@ -165,28 +221,90 @@
         <article class="research-topic" id="zoom-in">
           <div>
             <h3>From molecular clouds to protoplanetary disks</h3>
-            <p>Stars form from dense cores in molecular clouds, and planets are believed to form in circumstellar discs around these young stars.
-            However, the influence of disc properties and large-scale cloud environments—such as turbulence and radiation fields—on planet formation
-            remains poorly understood. Even slight rotation or turbulence in a protostellar core causes most of the mass to accrete onto a disc
-            rather than the central star. This process is highly chaotic during the early Class 0/I stages, and the final Class II disc structure
-            is likely shaped by these early dynamics and the parent cloud environment. Despite this, comprehensive numerical studies bridging cloud
-            to disc scales remain scarce. Large-scale simulations often neglect disc-scale physics, while small-scale studies typically assume
-            idealized initial conditions. This creates a critical gap in understanding how protoplanetary discs emerge and evolve.
-            </p>
-            <p>
-            To address this, I’ve initiated zoom-in, self-gravitating hydrodynamic simulations using the PLUTO code, enhanced with an in-house implemented
-            self-gravity module and star-particle algorithm. Starting from parsec-scale turbulent clouds, I zoom in one prestellar cores down to sub-AU scales.
-            These simulations reveal complex, nested, and misaligned disc structures with spiral substructures—features that likely influence disc evolution
-            and planet formation. The results also provide realistic initial conditions for detailed disc-scale studies.
-            </p>
+            <p>Most disk simulations, including some of my own, start from a smooth, isolated disk in equilibrium. Real disks do not begin that
+              way. They grow while gas is still falling in from a turbulent cloud, and even slight rotation in a prestellar core
+              is enough to send most of its mass through a disk rather than directly onto the star. The disk's size, mass and
+              orientation are therefore shaped by gas that was originally far away.</p>
+            <p>Following this process in one simulation is difficult because of the range of scales. A cloud is parsecs across, while a disk must
+              be resolved below one astronomical unit, a difference of more than 100,000. Simulations of whole clouds usually
+              cannot resolve the disk, and disk simulations usually leave out the cloud.</p>
+            <p>I bridge this gap with zoom-in simulations in the PLUTO code, using self-gravity and star-particle modules that I developed. They
+              begin with a turbulent, parsec-scale cloud. Once a dense core starts to collapse, the simulation adds resolution
+              around it and follows the gas down to sub-au scales, with a particle representing the growing protostar.</p>
           </div>
-          <figure class="media">
-            <img class="research-figure" src="assets/images/PPD-formation.png"
-                  alt="Animated simulation slice from run C42" loading="lazy">
-            <figcaption class="media-note">
-              A simulation of a self-gravitating protoplanetary disk.
-            </figcaption>
-          </figure>
+
+          <div class="video-pair video-pair-vertical" style="--media-height: 600px">
+            <figure class="media">
+              <img class="research-figure" src="assets/images/PPD-formation.png" width="4115" height="2849"
+                    alt="Surface-density maps zooming from a molecular cloud to three views of a protoplanetary disk" loading="lazy">
+              <figcaption class="media-note">
+                Surface-density maps from a cloud-to-disk zoom-in simulation. The upper panel locates the collapsing core within its parent cloud.
+                The three lower panels show orthogonal views of the same disk around a protostar of 0.226 solar masses.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <p>The figure shows one such disk around a protostar that has reached 0.226 solar masses. It is far from the flat, symmetric disk
+              assumed in textbooks. Seen from three directions, it is elongated and warped, with spiral structure and curved
+              streams of gas still feeding it. Its inner and outer parts are also tilted relative to each other, as expected when
+              infalling gas arrives from different directions over time.</p>
+            <p>Such misalignment and uneven infall could stir the disk, trigger gravitational instability and influence where planets can form.
+              The simulated disks also give me realistic starting conditions for the detailed fragmentation studies described
+              above, in place of idealized ones.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!---    +++++++++++++++++++++ Molecular clouds ++++++++++++++++++++++++++++++      -->
+
+    <section class="research-group" id="cloud-research" aria-labelledby="cloud-research-title">
+      <h2 id="cloud-research-title">Molecular clouds and turbulence</h2>
+      <p class="group-intro">Before there is a disk or a star, there is a cloud. The turbulence and magnetic fields that a molecular cloud acquires as it forms
+        set the starting conditions for everything that follows.</p>
+
+      <div class="research-projects">
+        <article class="research-topic" id="cloud-formation">
+          <div class="topic-lead">
+            <h3>How do molecular clouds get their turbulence?</h3>
+            <p>Stars form in molecular clouds, where cold gas moves at several times the speed of sound. This turbulence is central to star
+              formation. It supports the cloud as a whole but also creates the dense filaments and cores that collapse. Yet
+              turbulence decays quickly, so something must keep driving it. Supernova shocks, collisions between clouds and
+              gravity itself have all been proposed, and all of them compress gas.</p>
+          </div>
+
+          <div>
+            <p>I therefore asked whether compression alone can produce realistic turbulence. In six 3D simulations with the FLASH code, warm,
+              diffuse atomic gas at about 5,000 K is compressed until it becomes a cold, dense cloud. I tested slow, medium and
+              fast contraction, each with and without magnetic fields, and included the heating and cooling of the gas.</p>
+            <p>The outcome depends on a race between two processes: compression adds energy to the turbulence, while dissipation removes it. If
+              the gas contracts too slowly, the turbulence dies away. If it contracts too quickly, the motions become far more
+              violent than in clouds in the Milky Way.</p>
+          </div>
+
+          <div class="video-pair video-pair-vertical" style="--media-height: 720px">
+            <!-- Mandal et al. 2020, Fig. 5 -->
+            <figure class="media">
+              <img class="research-figure" src="assets/images/molecular-cloud-maps.png" width="1574" height="1187"
+                  alt="Maps of density, temperature and Mach number at three stages of a contracting cloud" loading="lazy">
+              <figcaption class="media-note">
+                Magnetized gas contracting at the medium rate, from a region 200 pc wide to one 2 pc wide (left to right). The
+                rows show projected density with magnetic field lines (top), temperature (middle) and Mach number with arrows
+                for the gas motion (bottom). The gas becomes denser and cools from thousands of kelvin to below 10 K.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="topic-closing">
+            <p>Only when the two rates are similar do the simulated clouds resemble real ones. Their Mach numbers then stay around 5–10, their
+              velocities increase with size as observed, and their magnetic fields strengthen with density in line with
+              measurements. The magnetic field also changes the character of the turbulence by suppressing its compressive
+              motions, which matters because those motions create the dense gas that forms stars.</p>
+            <p>Large-scale contraction is therefore a plausible origin for both molecular clouds and the turbulence inside them. This work grew
+              out of a research visit to the Australian National University.</p>
+            <a class="project-link" href="https://doi.org/10.1093/mnras/staa468">Mandal, Federrath &amp; Körtgen 2020, MNRAS</a>
+          </div>
         </article>
       </div>
     </section>
@@ -195,77 +313,201 @@
 
     <section class="research-group" id="agn-research" aria-labelledby="agn-research-title">
       <h2 id="agn-research-title">AGN feedback and cloud survival</h2>
+      <p class="group-intro">On much larger scales, the same competition between gravity, turbulence and compression decides how galaxies form stars. Active
+        galactic nuclei (AGN), powered by gas falling onto supermassive black holes, drive jets and winds into the surrounding
+        gas. I study whether these outflows shut star formation down or set it off.</p>
 
       <!---    ====================== Relativistic jets on star formation =========================      -->
 
       <div class="research-projects">
-        <article class="research-topic media-square" id="agn-feedback">
+        <article class="research-topic" id="agn-feedback">
           <div>
             <h3>Can AGN jets both enhance and suppress star formation?</h3>
-            <p><strong>A more realistic star-formation model including turbulence blurres the dichotomy</strong></p>
-            <p>My doctoral research used galaxy-scale simulations and a subgrid star-formation model to study how relativistic jets and AGN-driven winds interact with multiphase gas. The simulations show how jet-driven compression can enhance star formation locally while turbulence suppresses it across the galaxy.</p>
+            <p><strong>A more realistic star-formation model including turbulence blurs the dichotomy</strong></p>
+            <p>Supermassive black holes can launch jets that travel close to the speed of light. When a jet runs into the gas of its host galaxy,
+              two opposite outcomes seem possible. It can heat, stir or expel the gas and stop stars from forming (negative
+              feedback), or it can compress the gas and trigger new stars (positive feedback). Observations support both.</p>
+            <p>Part of the difficulty lies in how star formation is modeled. Galaxy simulations often assume that dense gas always forms stars
+              with the same efficiency. By that measure, compression must raise the star formation rate. But a jet also makes
+              clouds more turbulent, and strong turbulence can stop them from collapsing.</p>
+            <p>I developed a model that accounts for both effects. It identifies individual clouds in the simulation, measures the density,
+              turbulence and gravitational binding of each one, and uses them to estimate how efficiently it forms stars. I
+              applied it to simulations of a powerful jet (10<sup>45</sup> erg/s) breaking through the gas disk of a galaxy at
+              different angles, and to the same galaxy without a jet.</p>
           </div>
-          <figure class="media">
-            <video controls muted loop playsinline preload="none" width="1200" height="1034"
-                   poster="assets/images/agn-feedback-poster-web.webp"
-                   aria-label="Simulation of a relativistic jet interacting with galactic gas">
-              <source src="assets/movies/agn-feedback-web.mp4" type="video/mp4">
-            </video>
-            <figcaption class="media-note">
-              A relativistic jet interacting with the gas in a galaxy.
-              <a class="project-link" href="assets/movies/agn-feedback.mp4">Full-resolution movie</a>
-            </figcaption>
-          </figure>
+
+          <div class="video-pair video-pair-horizontal" style="--media-height: 400px">
+            <figure class="media">
+              <video controls muted loop playsinline preload="none" width="1200" height="1034"
+                     poster="assets/images/agn-feedback-poster-web.webp"
+                     aria-label="Density slice of a jet opening cavities among dense gas clouds">
+                <source src="assets/movies/agn-feedback-web.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-note">
+                Gas density in a slice through a simulated galaxy, about 4 kpc across, over 0.8 Myr. The jet carves low-density channels (purple)
+                from the center, while the surrounding clouds are compressed and stretched into filaments.
+                <a class="project-link" href="assets/movies/agn-feedback.mp4">Full-resolution movie</a>
+              </figcaption>
+            </figure>
+
+            <!-- Mandal et al. 2021, Fig. 6 -->
+            <figure class="media">
+              <img class="research-figure" src="assets/images/global_SFR.svg" width="800" height="610"
+                  alt="Star formation rate over time without a jet and with jets at three angles" loading="lazy">
+              <figcaption class="media-note">
+                Total star formation rate over time, without a jet and with jets tilted by 0°, 45° and 70° from the axis of
+                the gas disk. Star formation is lower with a jet, most strongly for the most tilted one, which passes through
+                more of the disk.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <h4>One jet, two kinds of feedback</h4>
+            <p>The jet first gets trapped inside the disk and inflates a high-pressure bubble, driving shocks into the clouds around it. In the
+              clouds it hits, the turbulence becomes several times stronger. Across the galaxy, the star formation rate falls
+              below that of the galaxy without a jet, by up to a factor of a few. The effect is strongest for the most tilted jet,
+              which stays in contact with the disk for longest.</p>
+            <p>Near the center the picture is different. There the bubble squeezes clouds to such high densities that they form stars faster than
+              clouds farther out, although still less efficiently than undisturbed clouds of the same density. Once the jet breaks
+              out of the disk, its energy escapes, the turbulence decays, and star formation recovers. A ring of enhanced star
+              formation is left around the cavity that the jet has cleared.</p>
+          </div>
+
+          <div class="video-pair video-pair-vertical">
+            <!-- Mandal et al. 2021, Fig. 8 -->
+            <figure class="media">
+              <div class="media-row">
+                <img class="research-figure" src="assets/images/column_depth_proj.png" width="794" height="668"
+                    alt="Map of gas column density in a galaxy with a jet" loading="lazy">
+                <img class="research-figure" src="assets/images/sigmav_proj.png" width="708" height="601"
+                    alt="Map of velocity dispersion in the same galaxy" loading="lazy">
+                <img class="research-figure" src="assets/images/SFR_proj.png" width="789" height="668"
+                    alt="Map of star formation rate surface density in the same galaxy" loading="lazy">
+              </div>
+              <figcaption class="media-note">
+                A gas disk seen face-on, 2.3 million years after launching a jet tilted by 45°: column density of
+                the gas, turbulent velocity dispersion and star formation rate per unit area. The contour outlines the jet. It has opened a central cavity, with
+                enhanced star formation in a ring around it.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <p>Positive and negative feedback are therefore not alternatives. They can occur in the same galaxy, during the same jet episode, at
+              different places and times. The work also shows that a jet can lower star formation without removing gas from the
+              galaxy, simply by making it more turbulent.</p>
+            <a class="project-link" href="https://doi.org/10.1093/mnras/stab2822">Mandal et al. 2021, MNRAS</a>
+          </div>
         </article>
 
         <!---    ====================== Shock cloud self-gravity =========================      -->
 
         <article class="research-topic video-comparison" id="shock-cloud">
-          <h3>Cloud survival in AGN-driven winds</h3>
-          <!-- Add your project introduction here. -->
+          <div>
+            <h3>Cloud survival in AGN-driven winds</h3>
+            <p>Fast winds from active galaxies carry surprisingly large amounts of cold gas. This is puzzling, because a wind strong enough to
+              push a cloud should also tear it apart. Earlier studies of this problem mostly ignored the cloud's own gravity,
+              assuming that it would be destroyed before gravity could act.</p>
+            <p>I tested that assumption with 3D simulations of a realistic star-forming cloud placed about 1 kpc from the black hole. The cloud
+              is about 60 pc across, turbulent and full of dense cores separated by thinner gas. It is hit by winds with powers
+              from 10<sup>42</sup> to 10<sup>45</sup> erg/s, in pairs of runs with and without self-gravity.</p>
+            <h4>Gravity decides the fate of the cloud</h4>
+            <p>The first pair shows the weakest wind. The early evolution is similar in both runs. The wind rushes through the thin channels
+              between the cores, breaks the cloud into many cloudlets and compresses them with shocks. The compressed gas cools
+              quickly and becomes even denser.</p>
+            <p>Then gravity makes the difference. Without it, the cloudlets expand again and are slowly blown apart. With it, most of the gas
+              cannot escape. The fragments fall back together and form a massive central clump, which collapses.</p>
+          </div>
 
           <div class="video-pair video-pair-horizontal">
             <figure class="media">
-              <video controls muted loop playsinline preload="none"
+              <video controls muted loop playsinline preload="none" width="3776" height="1904"
                     poster="assets/images/slice_C42-poster.jpg"
-                    aria-label="Simulation C42">
+                    aria-label="Density slice of a gas cloud hit by an AGN wind, without self-gravity">
                 <source src="assets/movies/slice_C42.mp4" type="video/mp4">
               </video>
-              <figcaption class="media-note">Run C42</figcaption>
+              <figcaption class="media-note">
+                Without self-gravity: after the initial compression, the cloud expands and breaks into scattered fragments.
+              </figcaption>
             </figure>
 
             <figure class="media">
-              <video controls muted loop playsinline preload="none"
+              <video controls muted loop playsinline preload="none" width="3776" height="1904"
                     poster="assets/images/slice_GC42-poster.jpg"
-                    aria-label="Simulation GC42">
+                    aria-label="Density slice of a gas cloud hit by an AGN wind, with self-gravity">
                 <source src="assets/movies/slice_GC42.mp4" type="video/mp4">
               </video>
-              <figcaption class="media-note">Run GC42</figcaption>
+              <figcaption class="media-note">
+                With self-gravity: the cloud collapses into a compact, dense core while the wind strips its outer layers.
+              </figcaption>
             </figure>
           </div>
 
-          <div class="comparison-text">
-            <p>Put your explanation of the first pair and introduction to the second pair here.</p>
+          <div>
+            <h4>Stronger winds: from global to local collapse</h4>
+            <p>The second pair keeps self-gravity on and compares the weakest and strongest winds. The strongest shreds the cloud within about a
+              million years, before the cloud as a whole can collapse, and drags its gas into a long tail. Even so, many of the
+              densest cloudlets survive. They have been compressed so much that they are held together by their own gravity, and
+              they collapse individually while the gas around them is swept away.</p>
           </div>
 
           <div class="video-pair video-pair-horizontal">
             <figure class="media">
-              <video controls muted loop playsinline preload="none"
+              <video controls muted loop playsinline preload="none" width="3776" height="1904"
                     poster="assets/images/slice_GC42-poster.jpg"
-                    aria-label="Second comparison, left run">
+                    aria-label="Density slice of a gas cloud hit by an AGN wind, weak wind">
                 <source src="assets/movies/slice_GC42.mp4" type="video/mp4">
               </video>
-              <figcaption class="media-note">Left run</figcaption>
+              <figcaption class="media-note">
+                Weak wind (10<sup>42</sup> erg/s): the cloud collapses as a whole over several million years.
+              </figcaption>
             </figure>
 
             <figure class="media">
-              <video controls muted loop playsinline preload="none"
+              <video controls muted loop playsinline preload="none" width="3776" height="1904"
                     poster="assets/images/slice_GC45-poster.jpg"
-                    aria-label="Second comparison, right run">
+                    aria-label="Density slice of a gas cloud hit by an AGN wind, strong wind">
                 <source src="assets/movies/slice_GC45.mp4" type="video/mp4">
               </video>
-              <figcaption class="media-note">Right run</figcaption>
+              <figcaption class="media-note">
+                Strong wind (10<sup>45</sup> erg/s): the cloud is shredded within about 1 Myr, but small dense clumps survive.
+              </figcaption>
             </figure>
+          </div>
+
+          <div>
+            <h4>What this means for star formation</h4>
+            <p>Star formation follows the same sequence. At first the wind stirs up the cloud and suppresses star formation for about a million
+              years, almost completely in the strongest case. As the turbulence fades and the bound cloudlets contract, the
+              estimated rate climbs again and exceeds that of a cloud without a wind. The simulations do not form stars
+              explicitly, so this is a qualitative trend rather than an exact prediction.</p>
+          </div>
+
+          <div class="video-pair video-pair-vertical">
+            <!-- Mandal et al. 2024, Fig. 17 -->
+            <figure class="media" style="max-width: 900px; justify-self: center">
+              <div class="media-row">
+                <img class="research-figure" src="assets/images/SFRff_evolution.svg" width="556" height="449"
+                    alt="Star formation efficiency per free-fall time over time for different wind powers" loading="lazy">
+                <img class="research-figure" src="assets/images/SFR_evolution.svg" width="554" height="449"
+                    alt="Total star formation rate over time for different wind powers" loading="lazy">
+              </div>
+              <figcaption class="media-note">
+                Estimated star formation over time: efficiency per free-fall time (SFR<sub>ff</sub>) and total rate (SFR).
+                Solid lines (GC) include self-gravity, dashed lines (C) do not; the numbers 42 to 45 stand for wind powers of
+                10<sup>42</sup> to 10<sup>45</sup> erg/s. Stronger winds suppress star formation more at first. With
+                self-gravity it then recovers and rises; gray sections mark where the densest gas is no longer resolved.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <p>In these simulations, winds ultimately help clouds form stars, as long as gravity is included. The stripped gas also forms an
+              outflow containing cold, warm and hot phases, and its mass outflow rate grows roughly with the square root of the
+              wind power. The dense, cold gas itself is accelerated only a little, which shows how hard it is to explain the fast
+              cold gas seen in some galaxies by pushing on clouds alone.</p>
+            <a class="project-link" href="https://doi.org/10.1093/mnras/stae1295">Mandal et al. 2024, MNRAS</a>
           </div>
         </article>
       </div>
@@ -275,32 +517,130 @@
 
     <section class="research-group" id="numerical-methods" aria-labelledby="numerical-methods-title">
       <h2 id="numerical-methods-title">Numerical methods</h2>
+      <p class="group-intro">The simulations above depend on computing gravity accurately and quickly. Unlike the flow of gas, which depends only on nearby
+        cells, gravity connects every part of the simulation to every other part, and this makes it hard to compute on thousands
+        of processors. I develop solvers and physics modules for the PLUTO code that make such simulations practical.</p>
 
       <!---    ====================== Curvilinear self-grav module =========================      -->
       <div class="research-projects">
         <article class="research-topic" id="spectral-multigrid">
           <div>
             <h3>A spectral–multigrid Poisson solver for spherical and cylindrical grids</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+            <p>Disks are round, so they are best simulated on spherical or cylindrical grids that follow the rotation of the gas. These grids are
+              awkward for gravity. Their cells range from tiny near the star to very large at the edge, the center is cut out, and
+              the gravitational field has to be correct at open boundaries where the simulation ends but gravity does not.</p>
+            <p>My solver splits the problem into smaller ones. A Fourier transform around the disk turns the 3D Poisson equation into a set of
+              independent 2D equations, one for each azimuthal pattern. Each is then solved with multigrid, a method that removes
+              errors on coarse and fine grids in turn. Fine patterns converge in only one or two cycles, so the solver spends its
+              effort only where it is needed.</p>
+            <h4>Fast enough for large simulations</h4>
+            <p>The solver is second-order accurate on both uniform and logarithmic grids. To test its speed, I increased the number of cores from
+              1 to 4,096 while keeping the work per core fixed. The cost of gravity per cell does rise, by about a factor of 20,
+              because larger problems need more iterations and communication. Even so, it stays below the cost of evolving the
+              magnetized gas at every core count. Self-gravity is no longer the bottleneck.</p>
+          </div>
+
+          <div class="video-pair video-pair-horizontal" style="--media-height: 350px">
+            <figure class="media">
+              <img class="research-figure" src="assets/images/weak_scaling_sph.svg" width="628" height="484"
+                  alt="Time per cell update against core count on spherical grids" loading="lazy">
+              <figcaption class="media-note">
+                Weak scaling on spherical grids from 1 to 4,096 cores. The Poisson solver (blue) stays cheaper than the MHD update (magenta),
+                at about a third of its cost on 4,096 cores.
+              </figcaption>
+            </figure>
+            <figure class="media">
+              <img class="research-figure" src="assets/images/weak_scaling_cyl.svg" width="628" height="484"
+                  alt="Time per cell update against core count on cylindrical grids" loading="lazy">
+              <figcaption class="media-note">
+                The same test on cylindrical grids. The Poisson solver takes about half as long as the MHD update on 4,096 cores.
+                Solid lines are logarithmic grids; dashed lines are uniform.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <h4>Capturing fragmentation</h4>
+            <p>Speed is of little use if the physics is wrong. A demanding test is a rotating ring of gas that breaks up under its own gravity,
+              because theory predicts which patterns should grow and how fast. On both types of grid, the solver produces nine
+              clumps, within the predicted range of 7 to 10. This gives confidence in the disk simulations at the top of this
+              page, where fragmentation is the result we want to measure.</p>
+          </div>
+
+          <div class="video-pair video-pair-vertical" style="--media-height: 800px">
+            <!-- Mandal et al. 2026, Fig. 9 (top row) -->
+            <figure class="media">
+              <div class="media-row">
+                <img class="research-figure" src="assets/images/RingSpherical.png" width="3034" height="2584"
+                    alt="Surface density of a ring broken into nine clumps on a spherical grid" loading="lazy">
+                <img class="research-figure" src="assets/images/RingCylindrical.png" width="3034" height="2584"
+                    alt="Surface density of a ring broken into nine clumps on a cylindrical grid" loading="lazy">
+              </div>
+              <figcaption class="media-note">
+                Surface density in a test of the solver on a rotating, self-gravitating ring, using a spherical and a
+                cylindrical grid. In both cases the ring breaks into nine clumps, and the instability grows at close to the
+                rate predicted by theory.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div>
+            <a class="project-link" href="https://doi.org/10.3847/1538-4365/ae7e7a">Mandal et al. 2026, ApJS</a>
+            <a class="project-link" href="methods.html#poisson-solvers">Solver implementations</a>
           </div>
         </article>
 
         <!---    ====================== Cartesian self-grav module with RKL =========================      -->
         <article class="research-topic" id="cartesian-poisson">
-          <div>
+          <div class="topic-lead">
             <h3>A Cartesian Poisson solver with Runge–Kutta–Legendre relaxation</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+            <p>Clouds and galaxies have no preferred center, so they are usually simulated on Cartesian grids. The classic way to solve for
+              gravity there is to start with a guess and improve it step by step. The standard methods have drawbacks:
+              Gauss–Seidel converges slowly, and successive over-relaxation is faster but depends on a parameter that has to be
+              tuned.</p>
+          </div>
+
+          <div>
+            <p>I took a different route and treated the Poisson equation as a diffusion problem that settles into the right answer. The
+              Runge–Kutta–Legendre scheme allows very large steps toward that steady state. It also updates all cells at once,
+              which suits parallel computers and reduces communication between processors.</p>
+            <p>In a 3D test without multigrid, it was about 2 times faster than successive over-relaxation and 15 times faster than Gauss–Seidel.
+              Communication took about 13% of the run time, compared with about 23% for the other two.</p>
+          </div>
+
+          <!-- Mandal et al. 2023, Fig. 19 -->
+          <figure class="media">
+            <img class="research-figure" src="assets/images/Performance_RKL.svg" width="502" height="384"
+                alt="Bar chart of total and communication time for three iterative solvers" loading="lazy">
+            <figcaption class="media-note">
+              Total run time (red) and time spent on communication between processors (blue) for Gauss–Seidel (GS),
+              successive over-relaxation (SOR) and Runge–Kutta–Legendre (RKL), without multigrid.
+            </figcaption>
+          </figure>
+
+          <div class="topic-closing">
+            <p>Combined with multigrid, the method became the self-gravity module that I use in my cloud simulations. It is second-order accurate
+              and reproduces standard tests, from gravitational instability in a uniform gas to a rotating cloud that breaks into
+              a binary. The module is public, so other PLUTO users can add self-gravity to their own work.</p>
+            <a class="project-link" href="https://doi.org/10.3847/1538-4365/aced0a">Mandal et al. 2023, ApJS</a>
+            <a class="project-link" href="https://bitbucket.org/mankush/pluto-4.4-self-gravity-patch">Source code</a>
           </div>
         </article>
 
         <!---    ====================== Sink particle module =========================      -->
         <article class="research-topic" id="sink-particle">
           <div>
-            <h3>A Cartesian Poisson solver with Runge–Kutta–Legendre relaxation</h3>
-            <p>I am extending my disk simulations to investigate how magnetic fields and dust dynamics affect gravitational instability, angular momentum transport and dust concentration in dense structures.</p>
-            <a class="project-link" href="methods.html#mhd-and-dust">MHD and gas–dust implementations</a>
+            <h3>Sink particles for gravitational collapse</h3>
+            <p>Collapse creates a practical problem. As gas falls together, its density rises without limit, and the simulation must take ever
+              smaller time steps to follow it. Without a remedy, a calculation stalls when the first star forms, just as the
+              evolution of its disk becomes interesting.</p>
+            <p>Sink particles solve this. When gas becomes too dense to resolve and is bound by its own gravity, it is replaced by a particle
+              that has the same mass, moves under gravity and keeps accreting from its surroundings. I implemented such a module
+              in PLUTO. It represents the protostar in my zoom-in simulations and makes it possible to follow a disk long after
+              its star has formed.</p>
+            <p>In simulations of whole galaxies, even a star cluster is smaller than a grid cell. For these, the module includes a prescription
+              for forming clusters based on the turbulence-regulated model described above.</p>
+            <a class="project-link" href="methods.html#particles-and-analysis">Particle and analysis modules</a>
           </div>
         </article>
       </div>
