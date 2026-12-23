@@ -339,8 +339,8 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
 
 .about-grid {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 3.5rem;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 3rem;
   align-items: center;
 }
 
@@ -348,8 +348,8 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
   display: block;
   width: 100%;
   height: auto;
-  max-width: 300px;
-  aspect-ratio: 4 / 5;
+  max-width: 440px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 28px;
   box-shadow: var(--shadow);
@@ -375,7 +375,7 @@ code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:v
   }
 
   .about-photo img {
-    max-width: 200px;
+    max-width: 440px;
   }
 }
 
